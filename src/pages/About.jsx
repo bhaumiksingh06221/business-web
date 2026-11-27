@@ -13,7 +13,7 @@ export default function About() {
         />
         <div className="relative max-w-4xl mx-auto px-6 text-center">
           <span className="text-xs font-bold tracking-widest text-[#f9b234] uppercase">About Us</span>
-          <h1 className="mt-2 text-5xl font-black tracking-tight">Pinnacle Himalayas Tourism</h1>
+          <h1 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">Pinnacle Himalayas Tourism</h1>
           <p className="mt-4 text-slate-300 max-w-2xl mx-auto text-sm leading-relaxed">
             Your gateway to authentic, safe, and unforgettable Himalayan travel experiences across Himachal Pradesh and Uttarakhand.
           </p>
@@ -55,7 +55,7 @@ export default function About() {
             alt="Spiti Valley"
             className="rounded-2xl shadow-2xl w-full h-80 object-cover"
           />
-          <div className="absolute -bottom-5 -left-5 bg-[#e6513b] text-white rounded-2xl p-5 shadow-xl">
+          <div className="hidden sm:block absolute -bottom-5 -left-5 bg-[#e6513b] text-white rounded-2xl p-5 shadow-xl">
             <div className="text-3xl font-black">4.9★</div>
             <div className="text-xs text-white/80 mt-0.5">Average Traveler Rating</div>
           </div>
