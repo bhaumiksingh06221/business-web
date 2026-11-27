@@ -1,157 +1,156 @@
 import React, { useState } from 'react';
-import { Menu, X, PhoneCall, Compass, ShieldCheck, Heart, User, ChevronDown } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Search, User, Menu, X, ChevronDown, Compass } from 'lucide-react';
 
-export default function Navbar({ onNavigate, activeTab, onOpenBookModal, wishlistCount = 0 }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export default function Navbar({ onOpenLogin }) {
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isActive = (path) => location.pathname === path;
+
+  const navItems = [
+    { label: 'Home', path: '/' },
+    {
+      label: 'About Us',
+      path: '/about',
+      dropdown: [
+        { label: 'About Us', path: '/about' },
+        { label: 'Blogs & Guides', path: '/blogs' },
+        { label: 'Contact', path: '/about' }
+      ]
+    },
+    { label: 'Themes', path: '/themes' },
+    { label: 'Destinations', path: '/destinations' },
+    {
+      label: 'Book Now',
+      path: '/hotels',
+      dropdown: [
+        { label: 'Hotels & Resorts', path: '/hotels' },
+        { label: 'Homestays', path: '/hotels' },
+        { label: 'Tour Operators', path: '/tour-operators' },
+        { label: 'Transport & Cabs', path: '/transport' }
+      ]
+    },
+    {
+      label: 'Explore',
+      path: '/festivals',
+      dropdown: [
+        { label: 'Festivals & Events', path: '/festivals' },
+        { label: 'Travel Blogs', path: '/blogs' },
+        { label: 'Photo Gallery', path: '/#gallery' }
+      ]
+    },
+    {
+      label: 'Register',
+      path: '/register',
+      dropdown: [
+        { label: 'Hotel Registration', path: '/register' },
+        { label: 'Tour & Travel Registration', path: '/register' }
+      ]
+    }
+  ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all shadow-xs">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      {/* Top Welcome Bar */}
+      <div className="bg-slate-900 text-white text-center py-1.5 text-xs font-medium tracking-wide">
+        Welcome to Pinnacle Himalayas Tourism — Himachal Pradesh & Uttarakhand
+      </div>
+
+      {/* Main Nav */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          
-          {/* Logo & Brand Identity */}
-          <div 
-            onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }}
-            className="flex items-center gap-3 cursor-pointer group"
-          >
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
-              <Compass className="w-6 h-6 text-sky-400 group-hover:rotate-45 transition-transform duration-500" />
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#e6513b] text-white flex items-center justify-center shadow-sm">
+              <Compass className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">Pinnacle</span>
-                <span className="text-2xl font-light text-sky-600">Himalayas</span>
-              </div>
-              <p className="text-[10px] tracking-wider uppercase font-semibold text-slate-400">Himachal & Uttarakhand Trails</p>
+              <span className="text-xl font-extrabold text-slate-900 tracking-tight block leading-none">
+                Himachal & UK
+              </span>
+              <span className="text-[11px] font-semibold text-[#e6513b] tracking-wider uppercase">
+                Tourism Board Portal
+              </span>
             </div>
-          </div>
+          </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <button 
-              onClick={() => onNavigate('home')}
-              className={`text-sm font-medium transition-colors ${activeTab === 'home' ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'}`}
-            >
-              Home
-            </button>
-            <button 
-              onClick={() => onNavigate('packages')}
-              className={`text-sm font-medium transition-colors ${activeTab === 'packages' ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'}`}
-            >
-              Tour Packages
-            </button>
-            <button 
-              onClick={() => onNavigate('destinations')}
-              className={`text-sm font-medium transition-colors ${activeTab === 'destinations' ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'}`}
-            >
-              Destinations
-            </button>
-            <button 
-              onClick={() => onNavigate('about')}
-              className={`text-sm font-medium transition-colors ${activeTab === 'about' ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'}`}
-            >
-              Why Us
-            </button>
-            <button 
-              onClick={() => onNavigate('contact')}
-              className={`text-sm font-medium transition-colors ${activeTab === 'contact' ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'}`}
-            >
-              Contact
-            </button>
+          {/* Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center h-full">
+            {navItems.map((item) => (
+              <div key={item.label} className="relative group h-full flex items-center">
+                <Link
+                  to={item.path}
+                  className={`px-5 h-full flex items-center gap-1 text-sm font-medium transition-colors ${
+                    isActive(item.path)
+                      ? 'bg-[#e6513b] text-white'
+                      : 'text-slate-700 hover:bg-[#e6513b]/10 hover:text-[#e6513b]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.dropdown && <ChevronDown className="w-3.5 h-3.5 opacity-75" />}
+                </Link>
+
+                {item.dropdown && (
+                  <div className="absolute top-full left-0 w-56 bg-white shadow-xl border border-slate-100 rounded-b-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                    {item.dropdown.map((sub) => (
+                      <Link
+                        key={sub.label}
+                        to={sub.path}
+                        className="block px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#e6513b]"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
           </nav>
 
-          {/* Actions & Book Now Button */}
-          <div className="hidden lg:flex items-center gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-100/80 px-3 py-1.5 rounded-full border border-slate-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              24x7 Local Support
-            </div>
-
-            <a 
-              href="tel:+919876543210" 
-              className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-sky-600 transition-colors px-2 py-1"
+          {/* Right Icons */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/hotels"
+              className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#e6513b] hover:text-[#e6513b] transition-colors"
+              title="Search Hotels & Tours"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-sky-600" />
-              <span>+91 98765 43210</span>
-            </a>
-
-            <button 
-              onClick={() => onOpenBookModal()}
-              className="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-95"
-            >
-              Plan Your Trip
-            </button>
-          </div>
-
-          {/* Mobile hamburger menu */}
-          <div className="flex items-center gap-2 md:hidden">
-            <button 
-              onClick={() => onOpenBookModal()}
-              className="bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-full"
-            >
-              Book Now
-            </button>
+              <Search className="w-4 h-4" />
+            </Link>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100"
-              aria-label="Toggle menu"
+              onClick={onOpenLogin}
+              className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#e6513b] hover:text-[#e6513b] transition-colors"
+              title="Login / Signup"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <User className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl animate-in slide-in-from-top-4 duration-200">
-          <div className="grid grid-cols-1 gap-2 pt-1">
-            <button
-              onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2.5 rounded-lg text-slate-800 font-medium hover:bg-slate-100 flex items-center justify-between"
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-1 shadow-lg">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.path}
+              onClick={() => setMobileOpen(false)}
+              className={`block px-4 py-2.5 rounded-lg text-sm font-semibold ${
+                isActive(item.path) ? 'bg-[#e6513b] text-white' : 'text-slate-700 hover:bg-slate-50'
+              }`}
             >
-              <span>Home</span>
-              <span className="text-xs text-slate-400">Featured</span>
-            </button>
-            <button
-              onClick={() => { onNavigate('packages'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2.5 rounded-lg text-slate-800 font-medium hover:bg-slate-100 flex items-center justify-between"
-            >
-              <span>Tour Packages</span>
-              <span className="text-xs bg-sky-100 text-sky-700 font-semibold px-2 py-0.5 rounded-full">Himachal & UK</span>
-            </button>
-            <button
-              onClick={() => { onNavigate('destinations'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2.5 rounded-lg text-slate-800 font-medium hover:bg-slate-100"
-            >
-              Popular Destinations
-            </button>
-            <button
-              onClick={() => { onNavigate('about'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2.5 rounded-lg text-slate-800 font-medium hover:bg-slate-100"
-            >
-              Why Choose Local Operators
-            </button>
-            <button
-              onClick={() => { onNavigate('contact'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2.5 rounded-lg text-slate-800 font-medium hover:bg-slate-100"
-            >
-              Contact & Emergency Support
-            </button>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-            <div className="flex items-center justify-between text-xs text-slate-500 py-1">
-              <span>Customer Helpdesk</span>
-              <span className="font-semibold text-slate-900">+91 98765 43210</span>
-            </div>
-            <button
-              onClick={() => { onOpenBookModal(); setMobileMenuOpen(false); }}
-              className="w-full bg-slate-900 text-white py-3 rounded-xl font-medium text-center shadow"
-            >
-              Request Custom Mountain Quote
-            </button>
-          </div>
+              {item.label}
+            </Link>
+          ))}
         </div>
       )}
     </header>
