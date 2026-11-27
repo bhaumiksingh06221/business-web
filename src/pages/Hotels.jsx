@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  MapPin, Users, Star, Check, Filter, Bath, Car
+  MapPin, Users, Star, Check, Filter, Bath, Car, X
 } from 'lucide-react';
 import { DETAILED_HOTELS } from '../data/detailedData';
 import HotelDetailModal from '../components/HotelDetailModal';
@@ -9,6 +9,7 @@ import HotelDetailModal from '../components/HotelDetailModal';
 export default function Hotels() {
   const [searchParams] = useSearchParams();
   const [selectedHotel, setSelectedHotel] = useState(null);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [maxPrice, setMaxPrice] = useState(6000);
   const [selectedState, setSelectedState] = useState(searchParams.get('state') || 'All');
   const [selectedRoomTypes, setSelectedRoomTypes] = useState([]);
@@ -248,10 +249,76 @@ export default function Hotels() {
 
       {/* Main Grid: Left Filters Sidebar + Right Properties List */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        {/* Mobile Filter Button */}
+        <div className="flex lg:hidden justify-between items-center mb-4">
+          <span className="text-xs font-semibold text-slate-600">{filteredHotels.length} properties found</span>
+          <button
+            onClick={() => setShowMobileFilters(true)}
+            className="flex items-center gap-2 bg-[#e6513b] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow min-h-[44px]"
+          >
+            <Filter className="w-4 h-4" />
+            Filters
+          </button>
+        </div>
+
+        {/* Mobile Filters Drawer */}
+        {showMobileFilters && (
+          <div className="fixed inset-0 z-50 flex lg:hidden">
+            <div className="absolute inset-0 bg-black/50" onClick={() => setShowMobileFilters(false)} />
+            <div className="relative ml-auto w-80 max-w-full h-full bg-white overflow-y-auto p-5 space-y-5 shadow-2xl">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <span className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  <Filter className="w-4 h-4 text-[#e6513b]" />
+                  Filters
+                </span>
+                <button onClick={() => setShowMobileFilters(false)} className="p-2 rounded-full hover:bg-slate-100 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              {/* Price Range */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <label className="text-xs font-bold text-slate-800">Price Range</label>
+                  <span className="text-xs font-black text-[#e6513b]">Up to ₹{maxPrice.toLocaleString('en-IN')}</span>
+                </div>
+                <input type="range" min="1500" max="6000" step="100" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} className="w-full accent-[#e6513b]" />
+              </div>
+              {/* Rest Room */}
+              <div className="border-t border-slate-100 pt-4">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Rest Room & Bath</h4>
+                <div className="space-y-2">{allRestRooms.map(rf => (<label key={rf} className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" checked={selectedRestRooms.includes(rf)} onChange={() => toggleItem(setSelectedRestRooms, rf)} className="accent-[#e6513b] w-4 h-4" />{rf}</label>))}</div>
+              </div>
+              {/* Transport */}
+              <div className="border-t border-slate-100 pt-4">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Transport</h4>
+                <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" checked={requireTransport} onChange={e => setRequireTransport(e.target.checked)} className="accent-[#e6513b] w-4 h-4" />Cab / Airport Pickup Available</label>
+              </div>
+              {/* Room Type */}
+              <div className="border-t border-slate-100 pt-4">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Room Type</h4>
+                <div className="space-y-2">{allRoomTypes.map(rt => (<label key={rt} className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" checked={selectedRoomTypes.includes(rt)} onChange={() => toggleItem(setSelectedRoomTypes, rt)} className="accent-[#e6513b] w-4 h-4" />{rt}</label>))}</div>
+              </div>
+              {/* Experience */}
+              <div className="border-t border-slate-100 pt-4">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Experience</h4>
+                <div className="space-y-2">{allExperiences.map(exp => (<label key={exp} className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" checked={selectedExperiences.includes(exp)} onChange={() => toggleItem(setSelectedExperiences, exp)} className="accent-[#e6513b] w-4 h-4" />{exp}</label>))}</div>
+              </div>
+              {/* Destinations */}
+              <div className="border-t border-slate-100 pt-4">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Destinations</h4>
+                <div className="space-y-2">{allDestinations.map(dest => (<label key={dest} className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" checked={selectedDestinations.includes(dest)} onChange={() => toggleItem(setSelectedDestinations, dest)} className="accent-[#e6513b] w-4 h-4" />{dest}</label>))}</div>
+              </div>
+              <button onClick={() => { resetAllFilters(); setShowMobileFilters(false); }} className="w-full py-3 bg-slate-900 text-white text-xs font-bold rounded-xl mt-4">Reset All Filters</button>
+              <button onClick={() => setShowMobileFilters(false)} className="w-full py-3 bg-[#e6513b] text-white text-xs font-bold rounded-xl">Apply Filters</button>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-          {/* LEFT SIDEBAR */}
-          <div className="lg:col-span-3 space-y-6">
+          {/* LEFT SIDEBAR — hidden on mobile, shown on lg+ */}
+          <div className="hidden lg:block lg:col-span-3 space-y-6">
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-6">
 
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
