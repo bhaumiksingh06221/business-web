@@ -76,7 +76,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
       )}
 
       {/* Main Modal Container */}
-      <div className="bg-white w-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl border border-slate-100 flex flex-col max-h-[94vh]">
+      <div className="bg-white w-full max-w-6xl rounded-none sm:rounded-2xl overflow-hidden shadow-2xl border border-slate-100 flex flex-col max-h-screen sm:max-h-[94vh]">
 
         {/* Top Floating Booking Header Bar */}
         <div className="px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between sticky top-0 z-30">
@@ -86,7 +86,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+            className="p-2 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Close modal"
           >
             <X className="w-6 h-6" />
