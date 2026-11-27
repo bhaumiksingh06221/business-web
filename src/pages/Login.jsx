@@ -1,67 +1,121 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { X, User, Phone, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
-export default function Login({ onLoginSuccess }) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+export default function Login({ onClose }) {
+  const [mode, setMode] = useState('login');
+  const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [form, setForm] = useState({ name: '', phone: '', email: '', password: '' });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = e => {
     e.preventDefault();
     setLoading(true);
-    // Dummy auth simulation
     setTimeout(() => {
-      if (email === 'demo@pinnaclehimalayas.com' && password === 'demo123') {
-        setError('');
-        if (onLoginSuccess) onLoginSuccess();
-      } else {
-        setError('Invalid credentials – try demo@pinnaclehimalayas.com / demo123');
-      }
       setLoading(false);
-    }, 800);
+      setSuccess(true);
+    }, 900);
   };
 
-  return (
-    <section className="flex items-center justify-center min-h-screen bg-gradient-to-r from-sky-100 to-indigo-200">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold text-slate-800">Login</h2>
-          <X className="w-5 h-5 text-slate-400 cursor-pointer" onClick={() => window.history.back()} />
-        </div>
-        {error && (
-          <div className="flex items-center bg-rose-100 text-rose-800 p-2 rounded mb-4 text-sm">
-            <ShieldCheck className="w-4 h-4 mr-1" />
-            {error}
+  if (success) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="bg-white rounded-2xl p-10 max-w-sm w-full text-center shadow-2xl">
+          <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">🏔️</span>
           </div>
-        )}
-        <form onSubmit={handleSubmit}>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Email</label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full mb-3 px-3 py-2 border rounded focus:outline-none focus:border-sky-500"
-          />
-          <label className="block text-xs font-medium text-slate-600 mb-1">Password</label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full mb-5 px-3 py-2 border rounded focus:outline-none focus:border-sky-500"
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-sky-700 hover:bg-sky-800 text-white py-2 rounded font-semibold transition"
-          >
-            {loading ? 'Signing in...' : 'Sign In'}
+          <h3 className="text-xl font-black text-slate-900">Welcome to Pinnacle Himalayas!</h3>
+          <p className="text-sm text-slate-500 mt-2">You are now logged in. Explore our mountain tours and packages.</p>
+          <button onClick={onClose} className="mt-6 w-full py-3 bg-[#e6513b] text-white font-bold rounded-xl transition-colors">
+            Start Exploring
           </button>
-        </form>
-        <p className="mt-4 text-xs text-slate-500">Demo credentials: <code>demo@pinnaclehimalayas.com</code> / <code>demo123</code></p>
+        </div>
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#e6513b] p-6 text-white relative">
+          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
+            <X className="w-4 h-4" />
+          </button>
+          <h2 className="text-xl font-black">
+            {mode === 'login' ? 'Welcome Back' : 'Create Account'}
+          </h2>
+          <p className="text-white/80 text-xs mt-1">
+            {mode === 'login' ? 'Sign in to manage your bookings' : 'Join and start exploring Himalayas'}
+          </p>
+        </div>
+
+        {/* Tab Toggle */}
+        <div className="flex border-b border-slate-100">
+          <button onClick={() => setMode('login')} className={`flex-1 py-3 text-sm font-bold transition-colors ${mode === 'login' ? 'text-[#e6513b] border-b-2 border-[#e6513b]' : 'text-slate-500'}`}>
+            Sign In
+          </button>
+          <button onClick={() => setMode('register')} className={`flex-1 py-3 text-sm font-bold transition-colors ${mode === 'register' ? 'text-[#e6513b] border-b-2 border-[#e6513b]' : 'text-slate-500'}`}>
+            Register
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          {mode === 'register' && (
+            <div className="relative">
+              <User className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+              <input type="text" required placeholder="Full Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
+                className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#e6513b]" />
+            </div>
+          )}
+
+          {mode === 'register' && (
+            <div className="relative">
+              <Phone className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+              <input type="tel" required placeholder="Phone (WhatsApp)" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })}
+                className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#e6513b]" />
+            </div>
+          )}
+
+          <div className="relative">
+            <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+            <input type="email" required placeholder="Email Address" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
+              className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#e6513b]" />
+          </div>
+
+          <div className="relative">
+            <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+            <input type={showPw ? 'text' : 'password'} required placeholder="Password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
+              className="w-full pl-9 pr-10 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#e6513b]" />
+            <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
+              {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {mode === 'login' && (
+            <div className="text-right text-xs text-[#e6513b] font-semibold cursor-pointer hover:underline">
+              Forgot Password?
+            </div>
+          )}
+
+          <button type="submit" disabled={loading}
+            className="w-full py-3 bg-[#e6513b] hover:bg-[#c9402c] text-white font-black rounded-xl transition-colors shadow disabled:opacity-60">
+            {loading ? 'Processing...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+          </button>
+
+          <p className="text-center text-xs text-slate-500">
+            {mode === 'login' ? (
+              <>Don't have an account? <button type="button" onClick={() => setMode('register')} className="text-[#e6513b] font-bold hover:underline">Register</button></>
+            ) : (
+              <>Already have an account? <button type="button" onClick={() => setMode('login')} className="text-[#e6513b] font-bold hover:underline">Sign In</button></>
+            )}
+          </p>
+
+          <p className="text-center text-[11px] text-slate-400">
+            Demo: use any email & password to continue
+          </p>
+        </form>
+      </div>
+    </div>
   );
 }
