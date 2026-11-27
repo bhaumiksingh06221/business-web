@@ -205,9 +205,9 @@ export const DETAILED_HOTELS = [
       { id: 't-delhi', label: 'Private AC Sedan from Delhi NCR', price: 3600 }
     ],
     experience: ['Waterfront & Dam', 'ECO', 'Wellness & Medical'],
-    mainImage: 'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=1200&q=80',
+    mainImage: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80'
@@ -419,9 +419,9 @@ export const DETAILED_HOTELS = [
       { id: 't-haridwar', label: 'Private Tempo/Innova from Haridwar + Helipad Drop', price: 4500 }
     ],
     experience: ['Heritage', 'Mountain View', 'Wellness & Medical'],
-    mainImage: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80',
+    mainImage: 'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80'
     ],
@@ -518,7 +518,7 @@ export const FESTIVALS_DATA = [
     title: 'International Yoga & Ganga Mahotsav',
     date: 'March & November • Rishikesh (Uttarakhand)',
     desc: 'Held on the banks of the sacred Ganges with global yoga masters, Vedic Maha Ganga Aarti, classical music evenings, and spiritual wellness workshops.',
-    banner: 'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80'
+    banner: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'f3',
@@ -542,7 +542,7 @@ export const BLOGS_DATA = [
     date: '28 October 2026',
     title: 'Kedarnath & Badrinath Yatra 2026: Helicopter & Stay Checklist',
     desc: 'How to book Phata helipad shuttles, choose clean heated cottages in Guptkashi, and prepare warm layers for 11,755 ft.',
-    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=600&q=80'
   },
   {
     id: 'b3',
